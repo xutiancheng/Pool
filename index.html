@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>网页台球 人机对战</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hud" aria-label="比赛信息">
+        <div>
+          <p class="eyebrow">8 球人机对战</p>
+          <h1>网页台球</h1>
+        </div>
+        <div class="scoreboard">
+          <div class="score active" id="humanCard">
+            <span>玩家</span>
+            <strong id="humanScore">0</strong>
+            <small id="humanGroup">未定目标</small>
+          </div>
+          <div class="score" id="aiCard">
+            <span>电脑</span>
+            <strong id="aiScore">0</strong>
+            <small id="aiGroup">未定目标</small>
+          </div>
+        </div>
+        <button id="restart" type="button">重新开局</button>
+      </section>
+
+      <section class="arena">
+        <canvas id="table" width="1000" height="560" aria-label="台球桌"></canvas>
+        <div class="status">
+          <div>
+            <span id="turn">玩家回合</span>
+            <strong id="message">拖动白球方向蓄力，松开击球</strong>
+          </div>
+          <meter id="powerMeter" min="0" max="1" value="0"></meter>
+        </div>
+      </section>
+
+      <section class="rack-strip" id="rackStrip" aria-label="剩余球"></section>
+    </main>
+
+    <script src="game-core.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
